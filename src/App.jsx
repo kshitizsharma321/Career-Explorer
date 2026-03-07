@@ -60,7 +60,9 @@ export default function App() {
 									}}
 								>
 									{/* Icon on its own line on mobile */}
-									<span className='block text-center text-lg sm:text-base sm:inline sm:mr-1'>{t.icon}</span>
+									<span className='block text-center text-lg sm:text-base sm:inline sm:mr-1'>
+										{t.icon}
+									</span>
 									<span
 										className='block text-center font-semibold text-[11px] sm:text-xs sm:inline truncate'
 										style={{ color: active ? TAB_COLORS[i] : '#888' }}

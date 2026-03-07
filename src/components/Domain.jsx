@@ -50,7 +50,9 @@ const Domain = ({ domain, colors }) => {
 						}}
 					>
 						<span className='sm:hidden'>{total} paths</span>
-						<span className='hidden sm:inline'>{total} paths · {domain.categories.length} categories</span>
+						<span className='hidden sm:inline'>
+							{total} paths · {domain.categories.length} categories
+						</span>
 					</div>
 					<Chevron open={open} color={c.main} />
 				</div>

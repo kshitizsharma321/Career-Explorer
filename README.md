@@ -1,4 +1,4 @@
-# 🎓 India Career Path Explorer
+# 🎓 Career Path Explorer
 
 A comprehensive interactive guide for Indian students after **Class 10 (CBSE)** — covering every major stream, career path, entrance exam, and college option.
 
@@ -27,7 +27,7 @@ A **3-tab web app** that helps students (and parents) navigate the overwhelming 
 
 ## ✨ Features
 
-### Tab 1 — ⚗️ Streams & Careers
+### Tab 1 — 📚 Streams & Careers
 
 6 academic streams after Class 10:
 
@@ -44,7 +44,7 @@ Each stream expands into **categories** → **career paths** → **entrance exam
 
 ---
 
-### Tab 2 — 🚀 More Paths
+### Tab 2 — 🧭 More Paths
 
 6 non-traditional domains often overlooked in career counselling:
 
@@ -160,18 +160,20 @@ npm run preview
 
 ## 📦 Version History
 
-| Version  | Date       | What Changed                                                                                   |
-| -------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| **v1.1** | 7 March 2026  | Tailwind CSS v4 migration — responsive design, ARIA accessibility, focus states, touch targets |
-| **v1.0** | 6 March 2026 | Initial release — 3 tabs, 6 streams, 6 domains, 14 exams, college-by-score                     |
+| Version  | Date          | What Changed                                                                                                 |
+| -------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
+| **v1.2** | 7 March 2026  | Mobile UI fixes — heading rename, tab bar redesign, path counts on mobile, salary & cutoff overflow fixes    |
+| **v1.1** | 7 March 2026  | Tailwind CSS v4 migration — responsive design, ARIA accessibility, focus states, touch targets               |
+| **v1.0** | 6 March 2026  | Initial release — 3 tabs, 6 streams, 6 domains, 14 exams, college-by-score                                  |
 
 ---
 
 ## 🗺️ Roadmap (Planned)
 
 - [x] **v1.1** — Tailwind CSS v4, responsive mobile design, ARIA accessibility, proper focus states
-- [ ] **v1.2** — React Router for deep-linkable URLs, search/filter bar (fuse.js)
-- [ ] **v1.3** — TypeScript, error boundaries, basic unit tests
+- [x] **v1.2** — Mobile UI polish: heading, tab bar redesign, path counts visible on mobile, salary & college cutoff overflow fixes
+- [ ] **v1.3** — React Router for deep-linkable URLs, search/filter bar (fuse.js), `Cmd+K` shortcut
+- [ ] **v1.4** — TypeScript, error boundaries, basic unit tests (Vitest + React Testing Library)
 - [ ] **v2.0** — Next.js SSG/SSR for SEO, external JSON/CMS for data updates
 - [ ] **v3.0** — AI-powered recommendations, multilingual (Hindi+), user bookmarks
 

@@ -50,7 +50,9 @@ const Stream = ({ stream, colors }) => {
 						}}
 					>
 						<span className='sm:hidden'>{total} paths</span>
-						<span className='hidden sm:inline'>{total} paths · {stream.categories.length} categories</span>
+						<span className='hidden sm:inline'>
+							{total} paths · {stream.categories.length} categories
+						</span>
 					</div>
 					<Chevron open={open} color={c.main} />
 				</div>
