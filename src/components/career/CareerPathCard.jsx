@@ -16,19 +16,19 @@ const CareerPathCard = ({ path, color }) => {
 			<button
 				onClick={() => setOpen(!open)}
 				aria-expanded={open}
-				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-[11px] flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[48px]'
+				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-[11px] flex items-center justify-between gap-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[48px]'
 			>
-				<div className='flex items-center gap-2'>
-					<span className='text-lg'>{path.icon}</span>
-					<div className='text-left'>
+				<div className='flex items-center gap-2 min-w-0 flex-1'>
+					<span className='text-lg shrink-0'>{path.icon}</span>
+					<div className='min-w-0'>
 						<div className='text-sm font-bold font-serif'>{path.label}</div>
-						<div className='text-[11px] text-[#555] font-mono'>
+						<div className='text-[11px] text-[#555] font-mono truncate'>
 							{path.degree}
 						</div>
 					</div>
 				</div>
-				<div className='flex items-center gap-2'>
-					<span className='text-[10px] text-[#4ade80] font-mono text-right'>
+				<div className='flex items-center gap-1.5 shrink-0'>
+					<span className='text-[10px] text-[#4ade80] font-mono text-right leading-tight max-w-[90px] sm:max-w-none'>
 						{path.salary_range}
 					</span>
 					<Chevron open={open} color={color} />

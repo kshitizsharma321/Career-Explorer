@@ -10,9 +10,9 @@ import { EXAMS } from './data/exams';
 import './App.css';
 
 const TABS = [
-	{ label: '⚗️ Streams & Careers', short: '⚗️ Streams', sub: 'Part 1' },
-	{ label: '🚀 More Paths', short: '🚀 More Paths', sub: 'Part 2' },
-	{ label: '🎯 College by Score', short: '🎯 Colleges', sub: 'Part 3' },
+	{ label: '📚 Streams & Careers', short: 'Streams', icon: '📚' },
+	{ label: '🧭 More Paths', short: 'More Paths', icon: '🧭' },
+	{ label: '🎯 College by Score', short: 'Colleges', icon: '🎯' },
 ];
 const TAB_COLORS = ['#38bdf8', '#e879f9', '#fbbf24'];
 
@@ -34,8 +34,8 @@ export default function App() {
 				<div className='px-3 sm:px-4 pt-2.5 sm:pt-4 pb-0 max-w-5xl mx-auto'>
 					{/* Title */}
 					<div className='text-center mb-2 sm:mb-4'>
-						<h1 className='font-serif text-[clamp(16px,5vw,30px)] text-[#f0f0f0] tracking-tight'>
-							India Career Path Explorer
+						<h1 className='font-serif text-[22px] sm:text-[28px] lg:text-[32px] text-[#f0f0f0] tracking-tight'>
+							Career Path Explorer
 						</h1>
 						<p className='hidden sm:block text-[#555] text-[11px] mt-0.5'>
 							CBSE Class 10 → What's Next? · Complete 3-Part Guide
@@ -43,33 +43,34 @@ export default function App() {
 					</div>
 
 					{/* Tab bar */}
-					<nav aria-label='App sections' className='flex gap-1 pb-0'>
-						{TABS.map((t, i) => (
-							<button
-								key={i}
-								onClick={() => setTab(i)}
-								aria-selected={tab === i}
-								role='tab'
-								className='flex-1 min-w-0 px-2 py-2 sm:px-4 rounded-t-lg border border-b-2 cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30'
-								style={{
-									background: tab === i ? `${TAB_COLORS[i]}20` : 'transparent',
-									borderColor: tab === i ? `${TAB_COLORS[i]}60` : '#ffffff10',
-									borderBottomColor: tab === i ? TAB_COLORS[i] : 'transparent',
-									color: tab === i ? TAB_COLORS[i] : '#555',
-								}}
-							>
-								<span className='block font-mono text-[10px] sm:text-[11px] truncate'>
-									<span className='sm:hidden'>{t.short}</span>
-									<span className='hidden sm:inline'>{t.label}</span>
-								</span>
-								<span
-									className='block font-mono text-[8px] sm:text-[9px]'
-									style={{ color: tab === i ? `${TAB_COLORS[i]}aa` : '#444' }}
+					<nav aria-label='App sections' className='flex gap-1.5 pb-2 px-1'>
+						{TABS.map((t, i) => {
+							const active = tab === i;
+							return (
+								<button
+									key={i}
+									onClick={() => setTab(i)}
+									aria-selected={active}
+									role='tab'
+									className='flex-1 min-w-0 px-2 py-2.5 sm:px-4 sm:py-2 rounded-xl cursor-pointer transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 border'
+									style={{
+										background: active ? `${TAB_COLORS[i]}18` : 'transparent',
+										borderColor: active ? `${TAB_COLORS[i]}50` : '#ffffff08',
+										boxShadow: active ? `0 0 12px ${TAB_COLORS[i]}15` : 'none',
+									}}
 								>
-									{t.sub}
-								</span>
-							</button>
-						))}
+									{/* Icon on its own line on mobile */}
+									<span className='block text-center text-lg sm:text-base sm:inline sm:mr-1'>{t.icon}</span>
+									<span
+										className='block text-center font-semibold text-[11px] sm:text-xs sm:inline truncate'
+										style={{ color: active ? TAB_COLORS[i] : '#888' }}
+									>
+										<span className='sm:hidden'>{t.short}</span>
+										<span className='hidden sm:inline'>{t.label}</span>
+									</span>
+								</button>
+							);
+						})}
 					</nav>
 				</div>
 			</header>

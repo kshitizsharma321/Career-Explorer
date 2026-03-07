@@ -42,14 +42,15 @@ const Stream = ({ stream, colors }) => {
 				{/* Badge + chevron */}
 				<div className='flex flex-col items-end shrink-0 gap-1.5'>
 					<div
-						className='hidden sm:block font-mono text-[11px] rounded-full px-3.5 py-1 border'
+						className='font-mono text-[10px] sm:text-[11px] rounded-full px-2.5 sm:px-3.5 py-0.5 sm:py-1 border'
 						style={{
 							background: c.glow,
 							borderColor: `${c.main}40`,
 							color: c.main,
 						}}
 					>
-						{total} paths · {stream.categories.length} domains
+						<span className='sm:hidden'>{total} paths</span>
+						<span className='hidden sm:inline'>{total} paths · {stream.categories.length} categories</span>
 					</div>
 					<Chevron open={open} color={c.main} />
 				</div>

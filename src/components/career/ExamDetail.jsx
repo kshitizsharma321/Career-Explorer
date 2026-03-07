@@ -60,9 +60,9 @@ const ExamDetail = ({ exam, color }) => {
 							{exam.colleges.map((c, i) => (
 								<div
 									key={i}
-									className='bg-white/5 rounded-lg px-2.5 py-2 flex justify-between items-start gap-2'
+									className='bg-white/5 rounded-lg px-2.5 py-2 flex flex-wrap sm:flex-nowrap justify-between items-start gap-1.5 sm:gap-2'
 								>
-									<div>
+									<div className='min-w-0 flex-1'>
 										<div className='text-[#e5e5e5] text-xs font-semibold'>
 											{c.name}
 										</div>
@@ -71,7 +71,7 @@ const ExamDetail = ({ exam, color }) => {
 										</div>
 									</div>
 									<div
-										className='rounded-md px-2 py-0.5 text-[10px] font-mono whitespace-nowrap border'
+										className='rounded-md px-2 py-0.5 text-[10px] font-mono border shrink-0'
 										style={{
 											background: `${color}20`,
 											borderColor: `${color}40`,
