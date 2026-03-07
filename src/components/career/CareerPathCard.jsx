@@ -16,22 +16,29 @@ const CareerPathCard = ({ path, color }) => {
 			<button
 				onClick={() => setOpen(!open)}
 				aria-expanded={open}
-				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-3 flex items-center justify-between gap-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[48px]'
+				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-3 flex items-center gap-3 text-left text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[48px]'
 			>
-				{/* Left: icon + name + degree + salary all in one column */}
-				<div className='flex items-start gap-2 min-w-0 flex-1'>
-					<span className='text-lg shrink-0 mt-0.5'>{path.icon}</span>
-					<div className='min-w-0'>
-						<div className='text-sm font-bold font-serif leading-snug'>{path.label}</div>
-						<div className='text-[11px] text-[#555] font-mono mt-0.5'>
-							{path.degree}
-						</div>
-						<div className='text-[10px] text-[#4ade80] font-mono mt-1 leading-snug'>
-							{path.salary_range}
-						</div>
+				{/* Icon — always left, top-aligned */}
+				<span className='text-lg shrink-0 self-start mt-0.5'>{path.icon}</span>
+
+				{/* Text block — grows to fill available space */}
+				<div className='min-w-0 flex-1'>
+					<div className='text-sm font-bold font-serif leading-snug text-left'>
+						{path.label}
+					</div>
+					<div className='text-[11px] text-[#555] font-mono mt-0.5 text-left'>
+						{path.degree}
+					</div>
+					{/* Mobile: salary below degree in same column */}
+					<div className='sm:hidden text-[10px] text-[#4ade80] font-mono mt-1 leading-snug'>
+						{path.salary_range}
 					</div>
 				</div>
-				{/* Right: only the chevron */}
+
+				{/* Desktop: salary on the right, then chevron */}
+				<span className='hidden sm:block text-[10px] text-[#4ade80] font-mono text-right leading-snug shrink-0 max-w-[140px]'>
+					{path.salary_range}
+				</span>
 				<Chevron open={open} color={color} />
 			</button>
 
