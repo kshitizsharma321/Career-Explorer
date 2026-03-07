@@ -1,118 +1,181 @@
-import { useState } from "react";
-import { Tag, Chevron, SectionLabel, InfoBox, LinkBtn } from "../shared";
-import ExamDetail from "./ExamDetail";
+import { useState } from 'react';
+import { Tag, Chevron, SectionLabel, InfoBox, LinkBtn } from '../shared';
+import ExamDetail from './ExamDetail';
 
 const CareerPathCard = ({ path, color }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div style={{
-      border: `1px solid ${open ? color + "70" : "#ffffff12"}`,
-      borderRadius: 10, marginBottom: 7,
-      background: open ? `${color}06` : "transparent",
-    }}>
-      <button onClick={() => setOpen(!open)} style={{
-        width: "100%", background: "none", border: "none", cursor: "pointer",
-        padding: "11px 14px", display: "flex", alignItems: "center",
-        justifyContent: "space-between", color: "#fff",
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 18 }}>{path.icon}</span>
-          <div style={{ textAlign: "left" }}>
-            <div style={{ fontSize: 14, fontWeight: 700, fontFamily: "'DM Serif Display', serif" }}>{path.label}</div>
-            <div style={{ fontSize: 11, color: "#555", fontFamily: "monospace" }}>{path.degree}</div>
-          </div>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 10, color: "#4ade80", fontFamily: "monospace", textAlign: "right" }}>{path.salary_range}</span>
-          <Chevron open={open} color={color} />
-        </div>
-      </button>
-      {open && (
-        <div style={{ padding: "0 14px 16px" }}>
-          {/* WHO SHOULD CHOOSE */}
-          <div style={{
-            background: `${color}10`, border: `1px solid ${color}35`,
-            borderRadius: 10, padding: "12px 14px", marginBottom: 10,
-          }}>
-            <div style={{ fontSize: 10, color, textTransform: "uppercase", letterSpacing: 1.2, marginBottom: 8, fontFamily: "monospace" }}>
-              🧠 Deep Profile — Who Is This For?
-            </div>
-            <div style={{ display: "grid", gap: 8 }}>
-              <div><span style={{ color: "#888", fontSize: 11 }}>✅ Strong fit if: </span><span style={{ color: "#d4ffd4", fontSize: 12 }}>{path.who_fits}</span></div>
-              <div><span style={{ color: "#888", fontSize: 11 }}>❌ Avoid if: </span><span style={{ color: "#ffd4d4", fontSize: 12 }}>{path.who_avoids}</span></div>
-              <div>
-                <span style={{ color: "#888", fontSize: 11 }}>🏫 Subjects / strengths needed: </span>
-                <div style={{ marginTop: 3 }}>{path.subjects_needed.map(s => <Tag key={s} label={s} color={color} small />)}</div>
-              </div>
-              <div>
-                <span style={{ color: "#888", fontSize: 11 }}>🧩 Personality traits: </span>
-                <div style={{ marginTop: 3 }}>{path.traits.map(t => <Tag key={t} label={t} color="#a78bfa" small />)}</div>
-              </div>
-            </div>
-          </div>
+	const [open, setOpen] = useState(false);
+	return (
+		<div
+			className='rounded-[10px] mb-[7px] border transition-colors duration-200'
+			style={{
+				borderColor: open ? `${color}70` : '#ffffff12',
+				background: open ? `${color}06` : 'transparent',
+			}}
+		>
+			{/* Header button */}
+			<button
+				onClick={() => setOpen(!open)}
+				aria-expanded={open}
+				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-[11px] flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[48px]'
+			>
+				<div className='flex items-center gap-2'>
+					<span className='text-lg'>{path.icon}</span>
+					<div className='text-left'>
+						<div className='text-sm font-bold font-serif'>{path.label}</div>
+						<div className='text-[11px] text-[#555] font-mono'>
+							{path.degree}
+						</div>
+					</div>
+				</div>
+				<div className='flex items-center gap-2'>
+					<span className='text-[10px] text-[#4ade80] font-mono text-right'>
+						{path.salary_range}
+					</span>
+					<Chevron open={open} color={color} />
+				</div>
+			</button>
 
-          <InfoBox icon="🔭" title="Future Outlook — Next 15–30 Years" color={color}>{path.future}</InfoBox>
+			{open && (
+				<div className='px-3.5 pb-4'>
+					{/* Who is this for */}
+					<div
+						className='rounded-[10px] p-3.5 mb-2.5 border'
+						style={{ background: `${color}10`, borderColor: `${color}35` }}
+					>
+						<div
+							className='text-[10px] uppercase tracking-[1.2px] mb-2 font-mono'
+							style={{ color }}
+						>
+							🧠 Deep Profile — Who Is This For?
+						</div>
+						<div className='grid gap-2'>
+							<div>
+								<span className='text-[#888] text-[11px]'>
+									✅ Strong fit if:{' '}
+								</span>
+								<span className='text-[#d4ffd4] text-xs'>{path.who_fits}</span>
+							</div>
+							<div>
+								<span className='text-[#888] text-[11px]'>❌ Avoid if: </span>
+								<span className='text-[#ffd4d4] text-xs'>
+									{path.who_avoids}
+								</span>
+							</div>
+							<div>
+								<span className='text-[#888] text-[11px]'>
+									🏫 Subjects / strengths needed:{' '}
+								</span>
+								<div className='mt-1'>
+									{path.subjects_needed.map((s) => (
+										<Tag key={s} label={s} color={color} small />
+									))}
+								</div>
+							</div>
+							<div>
+								<span className='text-[#888] text-[11px]'>
+									🧩 Personality traits:{' '}
+								</span>
+								<div className='mt-1'>
+									{path.traits.map((t) => (
+										<Tag key={t} label={t} color='#a78bfa' small />
+									))}
+								</div>
+							</div>
+						</div>
+					</div>
 
-          {/* SALARY */}
-          <div style={{
-            background: "#0a1a0a", border: "1px solid #1a3a1a",
-            borderRadius: 10, padding: "12px 14px", marginBottom: 10,
-          }}>
-            <SectionLabel text="💰 Salary & Earning Potential" />
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-              {path.salary.map((s, i) => (
-                <div key={i} style={{ background: "#ffffff08", borderRadius: 7, padding: 8, textAlign: "center" }}>
-                  <div style={{ color: "#888", fontSize: 10, marginBottom: 3 }}>{s.stage}</div>
-                  <div style={{ color: "#4ade80", fontSize: 11, fontWeight: 700, fontFamily: "monospace" }}>{s.range}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+					<InfoBox
+						icon='🔭'
+						title='Future Outlook — Next 15–30 Years'
+						color={color}
+					>
+						{path.future}
+					</InfoBox>
 
-          {/* EXAMS */}
-          {path.exams && path.exams.length > 0 && (
-            <div style={{ marginBottom: 10 }}>
-              <SectionLabel text="📝 Entrance Exams (Click to Expand)" />
-              {path.exams.map(exam => <ExamDetail key={exam.name} exam={exam} color={color} />)}
-            </div>
-          )}
+					{/* Salary */}
+					<div className='bg-[#0a1a0a] border border-[#1a3a1a] rounded-[10px] p-3.5 mb-2.5'>
+						<SectionLabel text='💰 Salary & Earning Potential' />
+						<div className='grid grid-cols-1 sm:grid-cols-3 gap-2'>
+							{path.salary.map((s, i) => (
+								<div
+									key={i}
+									className='bg-white/5 rounded-[7px] p-2 text-center'
+								>
+									<div className='text-[#888] text-[10px] mb-1'>{s.stage}</div>
+									<div className='text-[#4ade80] text-[11px] font-bold font-mono'>
+										{s.range}
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
 
-          {/* ROADMAP */}
-          {path.roadmap && (
-            <InfoBox icon="🗓️" title={`Year-by-Year Roadmap — ${path.roadmap.years}`} color={color}>
-              <div style={{ display: "grid", gap: 8 }}>
-                {path.roadmap.years_plan.map((yr, i) => (
-                  <div key={i} style={{ background: "#ffffff06", borderRadius: 8, padding: "8px 10px" }}>
-                    <div style={{ color, fontSize: 11, fontWeight: 700, marginBottom: 4, fontFamily: "monospace" }}>{yr.year}</div>
-                    <ul style={{ margin: 0, paddingLeft: 16, color: "#ccc", fontSize: 12, lineHeight: 1.8 }}>
-                      {yr.focus.map((f, j) => <li key={j}>{f}</li>)}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              {path.roadmap.key_tip && (
-                <div style={{
-                  background: `${color}12`, border: `1px solid ${color}30`,
-                  borderRadius: 8, padding: "8px 12px", marginTop: 10,
-                  color: "#ddd", fontSize: 12,
-                }}>💡 {path.roadmap.key_tip}</div>
-              )}
-            </InfoBox>
-          )}
+					{/* Exams */}
+					{path.exams && path.exams.length > 0 && (
+						<div className='mb-2.5'>
+							<SectionLabel text='📝 Entrance Exams (Click to Expand)' />
+							{path.exams.map((exam) => (
+								<ExamDetail key={exam.name} exam={exam} color={color} />
+							))}
+						</div>
+					)}
 
-          {/* RESOURCES */}
-          {path.resources && path.resources.length > 0 && (
-            <div>
-              <SectionLabel text="🔗 Official Links & Resources" />
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                {path.resources.map((r, i) => <LinkBtn key={i} href={r.url} label={r.label} color={color} />)}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
+					{/* Roadmap */}
+					{path.roadmap && (
+						<InfoBox
+							icon='🗓️'
+							title={`Year-by-Year Roadmap — ${path.roadmap.years}`}
+							color={color}
+						>
+							<div className='grid gap-2'>
+								{path.roadmap.years_plan.map((yr, i) => (
+									<div
+										key={i}
+										className='bg-white/[0.04] rounded-lg px-2.5 py-2'
+									>
+										<div
+											className='text-[11px] font-bold font-mono mb-1'
+											style={{ color }}
+										>
+											{yr.year}
+										</div>
+										<ul className='m-0 pl-4 text-[#ccc] text-xs leading-[1.8]'>
+											{yr.focus.map((f, j) => (
+												<li key={j}>{f}</li>
+											))}
+										</ul>
+									</div>
+								))}
+							</div>
+							{path.roadmap.key_tip && (
+								<div
+									className='rounded-lg px-3 py-2 mt-2.5 text-[#ddd] text-xs border'
+									style={{
+										background: `${color}12`,
+										borderColor: `${color}30`,
+									}}
+								>
+									💡 {path.roadmap.key_tip}
+								</div>
+							)}
+						</InfoBox>
+					)}
+
+					{/* Resources */}
+					{path.resources && path.resources.length > 0 && (
+						<div>
+							<SectionLabel text='🔗 Official Links & Resources' />
+							<div className='flex flex-wrap gap-1'>
+								{path.resources.map((r, i) => (
+									<LinkBtn key={i} href={r.url} label={r.label} color={color} />
+								))}
+							</div>
+						</div>
+					)}
+				</div>
+			)}
+		</div>
+	);
 };
 
 export default CareerPathCard;

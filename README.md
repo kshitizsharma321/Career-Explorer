@@ -119,12 +119,12 @@ career-explorer/
 
 ## 🛠️ Tech Stack
 
-| Technology                  | Version | Purpose                 |
-| --------------------------- | ------- | ----------------------- |
-| **React**                   | 18.3.1  | UI framework            |
-| **Vite**                    | 6.0     | Build tool + dev server |
-| **Google Fonts**            | —       | DM Serif Display + Sora |
-| Vanilla CSS + Inline styles | —       | Styling                 |
+| Technology       | Version | Purpose                                |
+| ---------------- | ------- | -------------------------------------- |
+| **React**        | 18.3.1  | UI framework                           |
+| **Vite**         | 6.4.1   | Build tool + dev server                |
+| **Tailwind CSS** | 4.2.1   | Utility-first styling & responsive     |
+| **Google Fonts** | —       | DM Serif Display + Sora (via `<link>`) |
 
 No external UI framework. No Redux. No React Router (v1).
 
@@ -160,18 +160,20 @@ npm run preview
 
 ## 📦 Version History
 
-| Version  | Date       | What Changed                                                               |
-| -------- | ---------- | -------------------------------------------------------------------------- |
-| **v1.0** | March 2026 | Initial release — 3 tabs, 6 streams, 6 domains, 14 exams, college-by-score |
+| Version  | Date       | What Changed                                                                                   |
+| -------- | ---------- | ---------------------------------------------------------------------------------------------- |
+| **v1.1** | 7 March 2026  | Tailwind CSS v4 migration — responsive design, ARIA accessibility, focus states, touch targets |
+| **v1.0** | 6 March 2026 | Initial release — 3 tabs, 6 streams, 6 domains, 14 exams, college-by-score                     |
 
 ---
 
 ## 🗺️ Roadmap (Planned)
 
-- [ ] **v2.0** — Responsive mobile design, CSS Modules, search & filter, React Router (deep links)
-- [ ] **v2.5** — TypeScript, error boundaries, PWA offline support, basic unit tests
-- [ ] **v3.0** — Next.js SSG/SSR for SEO, backend + CMS for data updates
-- [ ] **v4.0** — AI-powered recommendations, multilingual (Hindi+), user bookmarks
+- [x] **v1.1** — Tailwind CSS v4, responsive mobile design, ARIA accessibility, proper focus states
+- [ ] **v1.2** — React Router for deep-linkable URLs, search/filter bar (fuse.js)
+- [ ] **v1.3** — TypeScript, error boundaries, basic unit tests
+- [ ] **v2.0** — Next.js SSG/SSR for SEO, external JSON/CMS for data updates
+- [ ] **v3.0** — AI-powered recommendations, multilingual (Hindi+), user bookmarks
 
 ---
 

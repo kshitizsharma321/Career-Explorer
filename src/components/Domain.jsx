@@ -1,63 +1,92 @@
-import { useState } from "react";
-import { Chevron } from "./shared";
-import Category from "./career/Category";
+import { useState } from 'react';
+import { Chevron } from './shared';
+import Category from './career/Category';
 
 const Domain = ({ domain, colors }) => {
-  const [open, setOpen] = useState(false);
-  const c = colors[domain.colorKey];
-  const total = domain.categories.reduce((a, cat) => a + cat.paths.length, 0);
-  return (
-    <div style={{
-      border: `2px solid ${open ? c.main : c.main + "40"}`,
-      borderRadius: 18, marginBottom: 16,
-      background: open ? c.bg : "#0d0d18",
-      boxShadow: open ? `0 0 40px ${c.main}18` : "none",
-      transition: "all 0.35s ease",
-    }}>
-      <button onClick={() => setOpen(!open)} style={{
-        width: "100%", background: "none", border: "none", cursor: "pointer",
-        padding: "22px 26px", display: "flex", alignItems: "center", gap: 16, color: "#fff",
-      }}>
-        <div style={{
-          fontSize: 30, background: c.glow, border: `1px solid ${c.main}35`,
-          borderRadius: 14, padding: "10px 14px", lineHeight: 1, flexShrink: 0,
-        }}>{domain.icon}</div>
-        <div style={{ flex: 1, textAlign: "left" }}>
-          <div style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontSize: 22, fontWeight: 900, color: c.main, letterSpacing: -0.4,
-          }}>{domain.label}</div>
-          <div style={{ color: "#555", fontSize: 12, fontFamily: "monospace", marginTop: 2 }}>{domain.tagline}</div>
-        </div>
-        <div style={{ textAlign: "right" }}>
-          <div style={{
-            background: c.glow, border: `1px solid ${c.main}40`,
-            color: c.main, borderRadius: 20, padding: "4px 14px",
-            fontSize: 11, fontFamily: "monospace", marginBottom: 6,
-          }}>{total} paths · {domain.categories.length} domains</div>
-          <Chevron open={open} color={c.main} />
-        </div>
-      </button>
-      {open && (
-        <div style={{ padding: "0 26px 26px" }}>
-          <div style={{
-            background: `${c.main}10`, border: `1px solid ${c.main}30`,
-            borderRadius: 12, padding: "14px 16px", marginBottom: 20,
-          }}>
-            <div style={{ fontSize: 10, color: c.main, textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 10, fontFamily: "monospace" }}>
-              👤 Who Should Explore This Domain?
-            </div>
-            <div style={{ display: "grid", gap: 6 }}>
-              <div style={{ color: "#d4ffd4", fontSize: 13 }}>✅ <strong>Pick this if:</strong> {domain.who_should_pick}</div>
-              <div style={{ color: "#ffd4d4", fontSize: 13 }}>❌ <strong>Skip this if:</strong> {domain.who_should_skip}</div>
-              <div style={{ fontSize: 12, color: "#999" }}>📚 <strong>Stream compatibility:</strong> {domain.stream_compat}</div>
-            </div>
-          </div>
-          {domain.categories.map(cat => <Category key={cat.label} cat={cat} color={c.main} />)}
-        </div>
-      )}
-    </div>
-  );
+	const [open, setOpen] = useState(false);
+	const c = colors[domain.colorKey];
+	const total = domain.categories.reduce((a, cat) => a + cat.paths.length, 0);
+	return (
+		<div
+			className='rounded-[18px] mb-4 border-2 transition-all duration-[350ms] ease-in-out'
+			style={{
+				borderColor: open ? c.main : `${c.main}40`,
+				background: open ? c.bg : '#0d0d18',
+				boxShadow: open ? `0 0 40px ${c.main}18` : 'none',
+			}}
+		>
+			<button
+				onClick={() => setOpen(!open)}
+				aria-expanded={open}
+				className='w-full bg-transparent border-none cursor-pointer px-4 py-4 sm:px-[26px] flex items-center gap-3 sm:gap-4 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[18px] min-h-[72px]'
+			>
+				{/* Icon */}
+				<div
+					className='text-[26px] sm:text-[30px] rounded-xl sm:rounded-[14px] px-3 py-2.5 sm:px-3.5 leading-none shrink-0 border'
+					style={{ background: c.glow, borderColor: `${c.main}35` }}
+				>
+					{domain.icon}
+				</div>
+				{/* Label */}
+				<div className='flex-1 text-left'>
+					<div
+						className='font-serif text-lg sm:text-[22px] font-black tracking-tight'
+						style={{ color: c.main }}
+					>
+						{domain.label}
+					</div>
+					<div className='text-[#555] text-xs font-mono mt-0.5'>
+						{domain.tagline}
+					</div>
+				</div>
+				{/* Badge + chevron */}
+				<div className='flex flex-col items-end shrink-0 gap-1.5'>
+					<div
+						className='hidden sm:block font-mono text-[11px] rounded-full px-3.5 py-1 border'
+						style={{
+							background: c.glow,
+							borderColor: `${c.main}40`,
+							color: c.main,
+						}}
+					>
+						{total} paths · {domain.categories.length} domains
+					</div>
+					<Chevron open={open} color={c.main} />
+				</div>
+			</button>
+
+			{open && (
+				<div className='px-3 pb-6 sm:px-[26px]'>
+					{/* Who should explore */}
+					<div
+						className='rounded-xl p-4 mb-5 border'
+						style={{ background: `${c.main}10`, borderColor: `${c.main}30` }}
+					>
+						<div
+							className='text-[10px] uppercase tracking-[1.5px] mb-2.5 font-mono'
+							style={{ color: c.main }}
+						>
+							👤 Who Should Explore This Domain?
+						</div>
+						<div className='grid gap-1.5'>
+							<div className='text-[#d4ffd4] text-[13px]'>
+								✅ <strong>Pick this if:</strong> {domain.who_should_pick}
+							</div>
+							<div className='text-[#ffd4d4] text-[13px]'>
+								❌ <strong>Skip this if:</strong> {domain.who_should_skip}
+							</div>
+							<div className='text-xs text-[#999]'>
+								📚 <strong>Stream compatibility:</strong> {domain.stream_compat}
+							</div>
+						</div>
+					</div>
+					{domain.categories.map((cat) => (
+						<Category key={cat.label} cat={cat} color={c.main} />
+					))}
+				</div>
+			)}
+		</div>
+	);
 };
 
 export default Domain;

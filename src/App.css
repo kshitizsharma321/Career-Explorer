@@ -1,37 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ── Custom theme tokens ───────────────────────────────────────── */
+@theme {
+	--font-sans: 'Sora', sans-serif;
+	--font-serif: 'DM Serif Display', serif;
+	--font-mono:
+		ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+
+	/* App background palette */
+	--color-app-bg: #06060f;
+	--color-app-card: #0d0d18;
+	--color-app-card2: #0c0c18;
+	--color-app-inset: #0a0a14;
+	--color-app-input: #0a0a18;
+
+	/* Muted text scale */
+	--color-muted-100: #e5e5e5;
+	--color-muted-200: #cccccc;
+	--color-muted-300: #aaaaaa;
+	--color-muted-400: #888888;
+	--color-muted-500: #666666;
+	--color-muted-600: #555555;
+	--color-muted-700: #444444;
+
+	/* Semantic UI colours */
+	--color-success: #4ade80;
+	--color-danger: #ffd4d4;
+	--color-ok: #d4ffd4;
+	--color-warn: #f87171;
 }
 
+/* ── Global resets (Tailwind preflight covers most) ─────────────── */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 5px;
+	width: 5px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #0d0d18;
+	background: #0d0d18;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #2a2a40;
-  border-radius: 4px;
+	background: #2a2a40;
+	border-radius: 4px;
 }
 
-button {
-  font-family: 'Sora', sans-serif;
-}
-
-a:hover {
-  opacity: 0.85;
-}
-
+/* ── Spin-button removal on number inputs ────────────────────────── */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
+	-webkit-appearance: none;
 }
-
-input[type=number] {
-  -moz-appearance: textfield;
+input[type='number'] {
+	-moz-appearance: textfield;
 }

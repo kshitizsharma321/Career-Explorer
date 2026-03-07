@@ -1,45 +1,53 @@
-import { useState } from "react";
-import { Chevron } from "../shared";
-import CareerPathCard from "./CareerPathCard";
+import { useState } from 'react';
+import { Chevron } from '../shared';
+import CareerPathCard from './CareerPathCard';
 
 const Category = ({ cat, color }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div style={{
-      border: `1px solid ${open ? color + "55" : "#ffffff10"}`,
-      borderRadius: 12, marginBottom: 8,
-      background: open ? `${color}05` : "#0c0c18",
-    }}>
-      <button onClick={() => setOpen(!open)} style={{
-        width: "100%", background: "none", border: "none", cursor: "pointer",
-        padding: "14px 18px", display: "flex", alignItems: "center",
-        justifyContent: "space-between", color: "#fff",
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ fontSize: 22 }}>{cat.icon}</span>
-          <div style={{ textAlign: "left" }}>
-            <div style={{ fontSize: 16, fontWeight: 800, fontFamily: "'DM Serif Display', serif", color: open ? color : "#e5e5e5" }}>
-              {cat.label}
-            </div>
-            <div style={{ fontSize: 11, color: "#555", fontFamily: "monospace" }}>{cat.paths.length} career paths</div>
-          </div>
-        </div>
-        <Chevron open={open} color={color} />
-      </button>
-      {open && (
-        <div style={{ padding: "0 18px 16px" }}>
-          {cat.overview && (
-            <div style={{
-              background: "#ffffff07", border: "1px solid #ffffff12",
-              borderRadius: 8, padding: "10px 12px", marginBottom: 12,
-              color: "#aaa", fontSize: 12, lineHeight: 1.7,
-            }}>{cat.overview}</div>
-          )}
-          {cat.paths.map(p => <CareerPathCard key={p.label} path={p} color={color} />)}
-        </div>
-      )}
-    </div>
-  );
+	const [open, setOpen] = useState(false);
+	return (
+		<div
+			className='rounded-xl mb-2 border transition-colors duration-200'
+			style={{
+				borderColor: open ? `${color}55` : '#ffffff10',
+				background: open ? `${color}05` : '#0c0c18',
+			}}
+		>
+			<button
+				onClick={() => setOpen(!open)}
+				aria-expanded={open}
+				className='w-full bg-transparent border-none cursor-pointer px-3 py-3 sm:px-[18px] sm:py-3.5 flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-xl min-h-[52px]'
+			>
+				<div className='flex items-center gap-2.5'>
+					<span className='text-[22px]'>{cat.icon}</span>
+					<div className='text-left'>
+						<div
+							className='text-base font-extrabold font-serif'
+							style={{ color: open ? color : '#e5e5e5' }}
+						>
+							{cat.label}
+						</div>
+						<div className='text-[11px] text-[#555] font-mono'>
+							{cat.paths.length} career paths
+						</div>
+					</div>
+				</div>
+				<Chevron open={open} color={color} />
+			</button>
+
+			{open && (
+				<div className='px-3 pb-4 sm:px-[18px]'>
+					{cat.overview && (
+						<div className='bg-white/[0.04] border border-white/[0.07] rounded-lg px-3 py-2.5 mb-3 text-[#aaa] text-xs leading-[1.7]'>
+							{cat.overview}
+						</div>
+					)}
+					{cat.paths.map((p) => (
+						<CareerPathCard key={p.label} path={p} color={color} />
+					))}
+				</div>
+			)}
+		</div>
+	);
 };
 
 export default Category;

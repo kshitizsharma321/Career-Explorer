@@ -1,87 +1,112 @@
-import { useState } from "react";
-import { Chevron, SectionLabel, InfoBox, LinkBtn } from "../shared";
+import { useState } from 'react';
+import { Chevron, SectionLabel, InfoBox, LinkBtn } from '../shared';
 
 const ExamDetail = ({ exam, color }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div style={{
-      border: `1px solid ${open ? color + "60" : "#ffffff15"}`,
-      borderRadius: 9, marginBottom: 6,
-      background: open ? `${color}07` : "#0a0a14",
-    }}>
-      <button onClick={() => setOpen(!open)} style={{
-        width: "100%", background: "none", border: "none", cursor: "pointer",
-        padding: "10px 14px", display: "flex", alignItems: "center",
-        justifyContent: "space-between", color: "#fff",
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 16 }}>{exam.icon || "📝"}</span>
-          <div style={{ textAlign: "left" }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: open ? color : "#e5e5e5" }}>{exam.name}</div>
-            <div style={{ fontSize: 10, color: "#666", fontFamily: "monospace" }}>{exam.conducted_by}</div>
-          </div>
-        </div>
-        <Chevron open={open} color={color} />
-      </button>
-      {open && (
-        <div style={{ padding: "0 14px 14px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 }}>
-            <div style={{ background: "#ffffff08", borderRadius: 8, padding: 10 }}>
-              <SectionLabel text="Exam Mode" />
-              <div style={{ color: "#ddd", fontSize: 12 }}>{exam.mode}</div>
-            </div>
-            <div style={{ background: "#ffffff08", borderRadius: 8, padding: 10 }}>
-              <SectionLabel text="Frequency" />
-              <div style={{ color: "#ddd", fontSize: 12 }}>{exam.frequency}</div>
-            </div>
-          </div>
+	const [open, setOpen] = useState(false);
+	return (
+		<div
+			className='rounded-[9px] mb-1.5 border transition-colors duration-200'
+			style={{
+				borderColor: open ? `${color}60` : '#ffffff15',
+				background: open ? `${color}07` : '#0a0a14',
+			}}
+		>
+			<button
+				onClick={() => setOpen(!open)}
+				aria-expanded={open}
+				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-2.5 flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[9px] min-h-[44px]'
+			>
+				<div className='flex items-center gap-2'>
+					<span className='text-base'>{exam.icon || '📝'}</span>
+					<div className='text-left'>
+						<div
+							className='text-[13px] font-bold'
+							style={{ color: open ? color : '#e5e5e5' }}
+						>
+							{exam.name}
+						</div>
+						<div className='text-[10px] text-[#666] font-mono'>
+							{exam.conducted_by}
+						</div>
+					</div>
+				</div>
+				<Chevron open={open} color={color} />
+			</button>
 
-          <InfoBox icon="📋" title="Syllabus Overview" color={color}>
-            {exam.syllabus}
-          </InfoBox>
+			{open && (
+				<div className='px-3.5 pb-3.5'>
+					{/* Mode + Frequency */}
+					<div className='grid grid-cols-2 gap-2 mb-2.5'>
+						<div className='bg-white/5 rounded-lg p-2.5'>
+							<SectionLabel text='Exam Mode' />
+							<div className='text-[#ddd] text-xs'>{exam.mode}</div>
+						</div>
+						<div className='bg-white/5 rounded-lg p-2.5'>
+							<SectionLabel text='Frequency' />
+							<div className='text-[#ddd] text-xs'>{exam.frequency}</div>
+						</div>
+					</div>
 
-          <InfoBox icon="🏗️" title="Exam Pattern" color={color}>
-            {exam.pattern}
-          </InfoBox>
+					<InfoBox icon='📋' title='Syllabus Overview' color={color}>
+						{exam.syllabus}
+					</InfoBox>
 
-          <InfoBox icon="🎓" title="Best Colleges & Cutoffs" color={color}>
-            <div style={{ display: "grid", gap: 6 }}>
-              {exam.colleges.map((c, i) => (
-                <div key={i} style={{
-                  background: "#ffffff08", borderRadius: 7,
-                  padding: "8px 10px", display: "flex",
-                  justifyContent: "space-between", alignItems: "flex-start", gap: 8,
-                }}>
-                  <div>
-                    <div style={{ color: "#e5e5e5", fontSize: 12, fontWeight: 600 }}>{c.name}</div>
-                    <div style={{ color: "#888", fontSize: 11, marginTop: 2 }}>{c.location}</div>
-                  </div>
-                  <div style={{
-                    background: `${color}20`, border: `1px solid ${color}40`,
-                    color, borderRadius: 6, padding: "2px 8px",
-                    fontSize: 10, fontFamily: "monospace", whiteSpace: "nowrap",
-                  }}>{c.cutoff}</div>
-                </div>
-              ))}
-            </div>
-          </InfoBox>
+					<InfoBox icon='🏗️' title='Exam Pattern' color={color}>
+						{exam.pattern}
+					</InfoBox>
 
-          <InfoBox icon="💡" title="Preparation Tips" color={color}>
-            <ul style={{ margin: 0, paddingLeft: 16 }}>
-              {exam.prep_tips.map((t, i) => <li key={i} style={{ marginBottom: 4 }}>{t}</li>)}
-            </ul>
-          </InfoBox>
+					<InfoBox icon='🎓' title='Best Colleges & Cutoffs' color={color}>
+						<div className='grid gap-1.5'>
+							{exam.colleges.map((c, i) => (
+								<div
+									key={i}
+									className='bg-white/5 rounded-lg px-2.5 py-2 flex justify-between items-start gap-2'
+								>
+									<div>
+										<div className='text-[#e5e5e5] text-xs font-semibold'>
+											{c.name}
+										</div>
+										<div className='text-[#888] text-[11px] mt-0.5'>
+											{c.location}
+										</div>
+									</div>
+									<div
+										className='rounded-md px-2 py-0.5 text-[10px] font-mono whitespace-nowrap border'
+										style={{
+											background: `${color}20`,
+											borderColor: `${color}40`,
+											color,
+										}}
+									>
+										{c.cutoff}
+									</div>
+								</div>
+							))}
+						</div>
+					</InfoBox>
 
-          <div style={{ marginTop: 10 }}>
-            <SectionLabel text="Official Links" />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-              {exam.links.map((l, i) => <LinkBtn key={i} href={l.url} label={l.label} color={color} />)}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+					<InfoBox icon='💡' title='Preparation Tips' color={color}>
+						<ul className='m-0 pl-4'>
+							{exam.prep_tips.map((t, i) => (
+								<li key={i} className='mb-1'>
+									{t}
+								</li>
+							))}
+						</ul>
+					</InfoBox>
+
+					<div className='mt-2.5'>
+						<SectionLabel text='Official Links' />
+						<div className='flex flex-wrap gap-1'>
+							{exam.links.map((l, i) => (
+								<LinkBtn key={i} href={l.url} label={l.label} color={color} />
+							))}
+						</div>
+					</div>
+				</div>
+			)}
+		</div>
+	);
 };
 
 export default ExamDetail;
