@@ -1,13 +1,9 @@
-import { useState } from 'react';
-import Stream from './components/Stream';
-import Domain from './components/Domain';
-import ExamExplorer from './components/colleges/ExamExplorer';
-import QuickCompare from './components/colleges/QuickCompare';
-import { STREAM_COLORS, DOMAIN_COLORS } from './data/colors';
-import { STREAMS } from './data/streams';
-import { DOMAINS } from './data/domains';
-import { EXAMS } from './data/exams';
+import { useState, lazy, Suspense } from 'react';
 import './App.css';
+
+const StreamsTab = lazy(() => import('./components/tabs/StreamsTab'));
+const DomainsTab = lazy(() => import('./components/tabs/DomainsTab'));
+const CollegesTab = lazy(() => import('./components/tabs/CollegesTab'));
 
 const TABS = [
 	{ label: 'Streams & Careers', short: 'Streams', icon: '📚', desc: '6 streams · 50+ careers' },
@@ -96,22 +92,17 @@ export default function App() {
 				id='main-content'
 				className='max-w-3xl lg:max-w-4xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 pb-20'
 			>
-				{tab === 0 &&
-					STREAMS.map((s) => (
-						<Stream key={s.id} stream={s} colors={STREAM_COLORS} />
-					))}
-				{tab === 1 &&
-					DOMAINS.map((d) => (
-						<Domain key={d.id} domain={d} colors={DOMAIN_COLORS} />
-					))}
-				{tab === 2 && (
-					<>
-						<QuickCompare />
-						{EXAMS.map((e) => (
-							<ExamExplorer key={e.id} exam={e} />
-						))}
-					</>
-				)}
+				<Suspense
+					fallback={
+						<div className='flex items-center justify-center py-20'>
+							<div className='text-[#666] text-sm font-mono'>Loading…</div>
+						</div>
+					}
+				>
+					{tab === 0 && <StreamsTab />}
+					{tab === 1 && <DomainsTab />}
+					{tab === 2 && <CollegesTab />}
+				</Suspense>
 			</main>
 		</div>
 	);

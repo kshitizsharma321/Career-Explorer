@@ -1,4 +1,6 @@
-const CollegeRow = ({ college, color, index }) => (
+import { memo } from 'react';
+
+const CollegeRow = memo(({ college, color, index }) => (
 	<div
 		className='rounded-lg px-3 py-2.5 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-start border-l-[3px] mb-1'
 		style={{
@@ -34,6 +36,7 @@ const CollegeRow = ({ college, color, index }) => (
 			)}
 		</div>
 	</div>
-);
+));
+CollegeRow.displayName = 'CollegeRow';
 
 export default CollegeRow;

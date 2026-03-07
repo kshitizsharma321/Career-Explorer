@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import TierBadge from './TierBadge';
 import CollegeRow from './CollegeRow';
 
-const ResultBand = ({ band, color, isMatch }) => {
+const ResultBand = memo(({ band, color, isMatch }) => {
 	const [open, setOpen] = useState(isMatch);
+	const toggle = useCallback(() => setOpen((o) => !o), []);
 	return (
 		<div
 			className='rounded-[10px] mb-1.5 border transition-all duration-200'
@@ -14,7 +15,7 @@ const ResultBand = ({ band, color, isMatch }) => {
 			}}
 		>
 			<button
-				onClick={() => setOpen(!open)}
+				onClick={toggle}
 				aria-expanded={open}
 				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-[11px] flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[44px]'
 			>
@@ -55,6 +56,7 @@ const ResultBand = ({ band, color, isMatch }) => {
 			)}
 		</div>
 	);
-};
+});
+ResultBand.displayName = 'ResultBand';
 
 export default ResultBand;

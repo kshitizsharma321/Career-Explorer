@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { useState, memo, useMemo, useCallback } from 'react';
 import { Chevron } from './shared';
 import Category from './career/Category';
 
-const Stream = ({ stream, colors }) => {
+const Stream = memo(({ stream, colors }) => {
 	const [open, setOpen] = useState(false);
 	const c = colors[stream.colorKey];
-	const total = stream.categories.reduce((a, cat) => a + cat.paths.length, 0);
+	const total = useMemo(
+		() => stream.categories.reduce((a, cat) => a + cat.paths.length, 0),
+		[stream.categories],
+	);
+	const toggle = useCallback(() => setOpen((o) => !o), []);
 	return (
 		<div
 			className='rounded-[18px] mb-4 border-2 transition-all duration-[350ms] ease-in-out'
@@ -16,7 +20,7 @@ const Stream = ({ stream, colors }) => {
 			}}
 		>
 			<button
-				onClick={() => setOpen(!open)}
+				onClick={toggle}
 				aria-expanded={open}
 				className='w-full bg-transparent border-none cursor-pointer px-4 py-4 sm:px-[26px] flex items-center gap-3 sm:gap-4 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[18px] min-h-[72px]'
 			>
@@ -91,6 +95,7 @@ const Stream = ({ stream, colors }) => {
 			)}
 		</div>
 	);
-};
+});
+Stream.displayName = 'Stream';
 
 export default Stream;

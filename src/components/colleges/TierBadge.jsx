@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 const TIER_COLORS = {
 	Legendary: '#ffd700',
 	Elite: '#00ff88',
@@ -18,7 +20,7 @@ const TIER_COLORS = {
 	'NID Campus — Congratulations!': '#e879f9',
 };
 
-const TierBadge = ({ tier }) => {
+const TierBadge = memo(({ tier }) => {
 	const c = TIER_COLORS[tier] || '#888';
 	return (
 		<span
@@ -28,6 +30,7 @@ const TierBadge = ({ tier }) => {
 			{tier}
 		</span>
 	);
-};
+});
+TierBadge.displayName = 'TierBadge';
 
 export default TierBadge;

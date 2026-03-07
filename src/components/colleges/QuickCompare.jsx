@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import { EXAMS } from '../../data/exams';
 
-const QuickCompare = () => {
+const QuickCompare = memo(() => {
 	const [selected, setSelected] = useState([]);
-	const toggle = (id) => {
-		setSelected((prev) =>
-			prev.includes(id)
-				? prev.filter((x) => x !== id)
-				: [...prev, id].slice(-3),
-		);
-	};
+	const toggle = useCallback(
+		(id) =>
+			setSelected((prev) =>
+				prev.includes(id)
+					? prev.filter((x) => x !== id)
+					: [...prev, id].slice(-3),
+			),
+		[],
+	);
 	return (
 		<div className='bg-[#0d0d20] border border-white/[0.05] rounded-xl px-3.5 py-3.5 sm:px-5 sm:py-4 mb-5'>
 			<div className='font-mono text-[11px] text-[#666] uppercase tracking-[1.2px] mb-3'>
@@ -79,6 +81,7 @@ const QuickCompare = () => {
 			)}
 		</div>
 	);
-};
+});
+QuickCompare.displayName = 'QuickCompare';
 
 export default QuickCompare;

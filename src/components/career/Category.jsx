@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import { Chevron } from '../shared';
 import CareerPathCard from './CareerPathCard';
 
-const Category = ({ cat, color }) => {
+const Category = memo(({ cat, color }) => {
 	const [open, setOpen] = useState(false);
+	const toggle = useCallback(() => setOpen((o) => !o), []);
 	return (
 		<div
 			className='rounded-xl mb-2 border transition-colors duration-200'
@@ -13,7 +14,7 @@ const Category = ({ cat, color }) => {
 			}}
 		>
 			<button
-				onClick={() => setOpen(!open)}
+				onClick={toggle}
 				aria-expanded={open}
 				className='w-full bg-transparent border-none cursor-pointer px-3 py-3 sm:px-[18px] sm:py-3.5 flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-xl min-h-[52px]'
 			>
@@ -48,6 +49,7 @@ const Category = ({ cat, color }) => {
 			)}
 		</div>
 	);
-};
+});
+Category.displayName = 'Category';
 
 export default Category;

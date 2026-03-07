@@ -91,11 +91,15 @@ career-explorer/
 ├── vite.config.js
 └── src/
     ├── main.jsx              # React entry point
-    ├── App.jsx               # 3-tab shell
+    ├── App.jsx               # 3-tab shell (lazy-loads each tab)
     ├── App.css               # Global styles + Google Fonts
     ├── components/
     │   ├── shared/
     │   │   └── index.jsx     # Tag, SectionLabel, LinkBtn, InfoBox, Chevron
+    │   ├── tabs/
+    │   │   ├── StreamsTab.jsx    # Lazy-loaded: Tab 1 wrapper
+    │   │   ├── DomainsTab.jsx    # Lazy-loaded: Tab 2 wrapper
+    │   │   └── CollegesTab.jsx   # Lazy-loaded: Tab 3 wrapper
     │   ├── career/
     │   │   ├── ExamDetail.jsx      # Expandable exam card
     │   │   ├── CareerPathCard.jsx  # Full career detail accordion
@@ -162,6 +166,7 @@ npm run preview
 
 | Version  | Date          | What Changed                                                                                                 |
 | -------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
+| **v1.3** | 8 March 2026  | Performance — React.lazy code splitting by tab, React.memo on all accordions, useMemo/useCallback            |
 | **v1.2** | 7 March 2026  | Mobile UI fixes — heading rename, tab bar redesign, path counts on mobile, salary & cutoff overflow fixes    |
 | **v1.1** | 7 March 2026  | Tailwind CSS v4 migration — responsive design, ARIA accessibility, focus states, touch targets               |
 | **v1.0** | 6 March 2026  | Initial release — 3 tabs, 6 streams, 6 domains, 14 exams, college-by-score                                  |
@@ -172,8 +177,9 @@ npm run preview
 
 - [x] **v1.1** — Tailwind CSS v4, responsive mobile design, ARIA accessibility, proper focus states
 - [x] **v1.2** — Mobile UI polish: heading, tab bar redesign, path counts visible on mobile, salary & college cutoff overflow fixes
-- [ ] **v1.3** — React Router for deep-linkable URLs, search/filter bar (fuse.js), `Cmd+K` shortcut
-- [ ] **v1.4** — TypeScript, error boundaries, basic unit tests (Vitest + React Testing Library)
+- [x] **v1.3** — Performance: React.lazy code splitting by tab, React.memo on all accordion components, useMemo/useCallback
+- [ ] **v1.4** — React Router for deep-linkable URLs, search/filter bar (fuse.js), `Cmd+K` shortcut
+- [ ] **v1.5** — TypeScript, error boundaries, basic unit tests (Vitest + React Testing Library)
 - [ ] **v2.0** — Next.js SSG/SSR for SEO, external JSON/CMS for data updates
 - [ ] **v3.0** — AI-powered recommendations, multilingual (Hindi+), user bookmarks
 

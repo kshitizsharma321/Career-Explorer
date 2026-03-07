@@ -1,16 +1,19 @@
-import { useState } from 'react';
+import { useState, memo, useMemo, useCallback } from 'react';
 import TierBadge from './TierBadge';
 import ResultBand from './ResultBand';
 
-const ExamExplorer = ({ exam }) => {
+const ExamExplorer = memo(({ exam }) => {
 	const [open, setOpen] = useState(false);
 	const [inputVal, setInputVal] = useState('');
 	const c = exam.color;
+	const toggle = useCallback(() => setOpen((o) => !o), []);
+	const onScoreChange = useCallback((e) => setInputVal(e.target.value), []);
 
-	const numVal = parseFloat(inputVal);
-	const matchedBand = !isNaN(numVal)
-		? exam.bands.find((b) => numVal >= b.minV && numVal <= b.maxV)
-		: null;
+	const matchedBand = useMemo(() => {
+		const numVal = parseFloat(inputVal);
+		if (isNaN(numVal)) return null;
+		return exam.bands.find((b) => numVal >= b.minV && numVal <= b.maxV) || null;
+	}, [inputVal, exam.bands]);
 
 	return (
 		<div
@@ -23,7 +26,7 @@ const ExamExplorer = ({ exam }) => {
 		>
 			{/* Header */}
 			<button
-				onClick={() => setOpen(!open)}
+				onClick={toggle}
 				aria-expanded={open}
 				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-4 sm:px-[22px] sm:py-5 flex items-center gap-3.5 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-2xl min-h-[72px]'
 			>
@@ -117,7 +120,7 @@ const ExamExplorer = ({ exam }) => {
 								step={exam.step}
 								placeholder={exam.metricLabel}
 								value={inputVal}
-								onChange={(e) => setInputVal(e.target.value)}
+								onChange={onScoreChange}
 								className='bg-[#0a0a18] rounded-lg px-3.5 py-2.5 text-white text-sm font-mono outline-none border w-full sm:w-56'
 								style={{ borderColor: `${c}50` }}
 							/>
@@ -166,6 +169,7 @@ const ExamExplorer = ({ exam }) => {
 			)}
 		</div>
 	);
-};
+});
+ExamExplorer.displayName = 'ExamExplorer';
 
 export default ExamExplorer;

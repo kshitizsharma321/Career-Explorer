@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import { Tag, Chevron, SectionLabel, InfoBox, LinkBtn } from '../shared';
 import ExamDetail from './ExamDetail';
 
-const CareerPathCard = ({ path, color }) => {
+const CareerPathCard = memo(({ path, color }) => {
 	const [open, setOpen] = useState(false);
+	const toggle = useCallback(() => setOpen((o) => !o), []);
 	return (
 		<div
 			className='rounded-[10px] mb-[7px] border transition-colors duration-200'
@@ -14,7 +15,7 @@ const CareerPathCard = ({ path, color }) => {
 		>
 			{/* Header button */}
 			<button
-				onClick={() => setOpen(!open)}
+				onClick={toggle}
 				aria-expanded={open}
 				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-3 flex items-center gap-3 text-left text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[10px] min-h-[48px]'
 			>
@@ -183,6 +184,7 @@ const CareerPathCard = ({ path, color }) => {
 			)}
 		</div>
 	);
-};
+});
+CareerPathCard.displayName = 'CareerPathCard';
 
 export default CareerPathCard;

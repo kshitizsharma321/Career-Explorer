@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, memo, useCallback } from 'react';
 import { Chevron, SectionLabel, InfoBox, LinkBtn } from '../shared';
 
-const ExamDetail = ({ exam, color }) => {
+const ExamDetail = memo(({ exam, color }) => {
 	const [open, setOpen] = useState(false);
+	const toggle = useCallback(() => setOpen((o) => !o), []);
 	return (
 		<div
 			className='rounded-[9px] mb-1.5 border transition-colors duration-200'
@@ -12,7 +13,7 @@ const ExamDetail = ({ exam, color }) => {
 			}}
 		>
 			<button
-				onClick={() => setOpen(!open)}
+				onClick={toggle}
 				aria-expanded={open}
 				className='w-full bg-transparent border-none cursor-pointer px-3.5 py-2.5 flex items-center justify-between text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20 rounded-[9px] min-h-[44px]'
 			>
@@ -107,6 +108,7 @@ const ExamDetail = ({ exam, color }) => {
 			)}
 		</div>
 	);
-};
+});
+ExamDetail.displayName = 'ExamDetail';
 
 export default ExamDetail;
