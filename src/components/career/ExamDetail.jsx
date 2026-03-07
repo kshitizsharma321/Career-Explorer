@@ -56,14 +56,14 @@ const ExamDetail = ({ exam, color }) => {
 					</InfoBox>
 
 					<InfoBox icon='🎓' title='Best Colleges & Cutoffs' color={color}>
-						<div className='grid gap-1.5'>
+						<div className='grid gap-2'>
 							{exam.colleges.map((c, i) => (
 								<div
 									key={i}
-									className='bg-white/5 rounded-lg px-2.5 py-2 flex flex-wrap sm:flex-nowrap justify-between items-start gap-1.5 sm:gap-2'
+									className='bg-white/5 rounded-lg px-2.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3'
 								>
-									<div className='min-w-0 flex-1'>
-										<div className='text-[#e5e5e5] text-xs font-semibold'>
+									<div className='min-w-0'>
+										<div className='text-[#e5e5e5] text-xs font-semibold leading-snug'>
 											{c.name}
 										</div>
 										<div className='text-[#888] text-[11px] mt-0.5'>
@@ -71,7 +71,7 @@ const ExamDetail = ({ exam, color }) => {
 										</div>
 									</div>
 									<div
-										className='rounded-md px-2 py-0.5 text-[10px] font-mono border shrink-0'
+										className='self-start sm:self-auto rounded-md px-2 py-1 text-[10px] font-mono border shrink-0'
 										style={{
 											background: `${color}20`,
 											borderColor: `${color}40`,
